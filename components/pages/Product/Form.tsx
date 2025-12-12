@@ -10,9 +10,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
 import toast from "react-hot-toast";
 import { ProductVariantFormProps, VariantFormValues } from "@/types";
+import QuantityButton from "@/components/Reuse/quantity-button";
 
 
 
@@ -27,12 +27,11 @@ export default function ProductVariantForm({
   });
 
   const [quantity, setQuantity] = useState(1);
-  const increaseQty = () => setQuantity((prev) => prev + 1);
-  const decreaseQty = () => setQuantity((prev) => (prev > 1 ? prev - 1 : 1));
-
+  const handleQuantity = async(qty:number)=>{
+    setQuantity(qty)
+  }
   const onSubmit = async (data: VariantFormValues) => {
     const payload = {
-      user: userId,
       items: [
         {
           product: productId,
@@ -45,18 +44,13 @@ export default function ProductVariantForm({
         },
       ],
     };
-
-    console.log("📦 Cart Payload:", payload);
-
     try {
-      const res = await fetch("/api/cart", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/cart`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-
       if (!res.ok) throw new Error("Failed to add product to cart");
-
       toast.success(`${productName} added to cart successfully!`);
       reset();
       setQuantity(1);
@@ -111,39 +105,7 @@ export default function ProductVariantForm({
       <div className="flex flex-col gap-2">
         <label className="text-sm font-medium">Quantity</label>
         <div className="flex items-center gap-4 h-13">
-          <div className="flex items-center w-fit text-primary border rounded-sm overflow-hidden h-full">
-  <button
-    type="button"
-    onClick={decreaseQty}
-    className="px-3 h-full text-lg font-semibold "
-  >
-    –
-  </button>
-
-  <input
-    type="number"
-    value={quantity }
-     onChange={(e) => {
-      const val = Number(e.target.value);
-      if (!isNaN(val) && val >= 1) {
-        setQuantity(val);
-      }
-    }}
-    className="w-14 text-center outline-none border-x border-gray-200 "
-  />
- 
-
-  <button
-    type="button"
-    onClick={increaseQty}
-    className="px-3 h-full text-lg font-semibold  "
-  >
-    +
-  </button>
-
-
-       
-        </div>
+         <QuantityButton quantity={quantity} onChange={handleQuantity} />
            <Button type="submit" variant="outline" className="flex-1 h-full rounded-sm">
             Add to Cart
           </Button>

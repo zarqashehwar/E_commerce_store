@@ -34,8 +34,8 @@ export interface ProductGalleryProps {
 }
 
 export interface ProductVariantFormProps {
-  userId: string; // logged-in user ID
-  productId: string;
+  userId: string | null; // logged-in user ID
+  productId: string | undefined; // current product ID
   productName: string;
   price: number;
 }
@@ -60,6 +60,7 @@ export interface Product {
   price: number;
   old_price?: number;
   discount_percent?: number;
+  imageCover:string;
   images: ProductImage[];
   variants?: ProductVariant;  // ✅ make sure this matches your data
   stock?: number;
@@ -71,4 +72,30 @@ export interface Product {
 }
 export interface ProductDetailProps {
   product: Product;
+}
+export interface CardFormRef {
+  formSubmit: () => Promise<void> | void;
+}
+
+export interface PaginationDemoProps {
+  currentPage: number;
+  totalPages: number;
+}
+
+export interface ProductSidebarProps extends ProductDetailProps, PaginationDemoProps {}
+
+export interface CartItem {
+  _id: string;
+  cart: string;
+  product: Product;
+  quantity: number;
+  price_per_item: number;
+  sub_total: number;
+  variants: ProductVariant;
+  createdAt: string;
+  updatedAt: string;
+}
+export interface CartCardProps{
+  item:CartItem,
+  mutate : any
 }

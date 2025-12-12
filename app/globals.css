@@ -68,7 +68,7 @@
 
     /* Secondary (used for subtle sections or hover) */
 
-  --secondary: oklch(0.985 0 0); /* Green navbar (#A1D132 / #A6CE39) */
+  --secondary: oklch(0.7988 0.1852 125.52); /* Green navbar (#A1D132 / #A6CE39) */
   --secondary-foreground: oklch(0.145 0 0); /* Text on navbar — black *
     /* Muted text (placeholder, low emphasis text) */
     --muted: oklch(0.97 0 0); /* Light grey background */
@@ -153,7 +153,7 @@
     @apply px-2 lg:px-6;
   }
   .padding-y {
-    @apply py-8 lg:py-16;
+    @apply py-8 lg:py-10;
   }
   .padding-b {
     @apply pb-12 lg:pb-24;
@@ -162,7 +162,10 @@
     @apply text-xl lg:text-2xl font-medium mb-6  text-primary text-center; 
   }
   .collection-title{
-    @apply text-2xl lg:text-4xl font-normal  mb-2 text-primary;
+    @apply text-2xl lg:text-4xl font-light leading-loose  text-primary;
+  }
+  p{
+    @apply text-gray-600;
   }
 
 

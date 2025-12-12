@@ -9,7 +9,7 @@ export default function Breadcrumbs() {
   const pathParts = pathname.split("/").filter(Boolean); 
 
   return (
-    <nav className=" text-sm lg:text-base text-muted-foreground   py-8" aria-label="Breadcrumb">
+    <nav className=" text-sm lg:text-base text-muted-foreground pt-8 pb-4 " aria-label="Breadcrumb">
       <ul className="flex items-center space-x-1">
         {/* Home link */}
         <li>

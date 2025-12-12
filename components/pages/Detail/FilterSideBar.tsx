@@ -1,106 +1,77 @@
 "use client";
-
-import { useForm } from "react-hook-form";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-import { Button } from "@/components/ui/button";
-import { FilterFormValues } from "@/types";
-
-
-
+import { useSearchParams, useRouter } from "next/navigation";
+import { ChangeEvent } from "react";
 export default function FilterSidebar() {
-  const { register, handleSubmit, watch, reset } = useForm<FilterFormValues>({
-    defaultValues: {
-      inStock: false,
-      outOfStock: false,
-      priceFrom: "",
-      priceTo: "",
-    },
-  });
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const params = new URLSearchParams(searchParams.toString());
+  const updateQuery = () => {
+    router.replace(`?${params.toString()}`);
+  };
+  const handleCheckbox = (key: string, checked: boolean) => {
+    if (checked) {
+      params.set(key, key === "inStock" ? "1" : "0");
+    } else {
+      params.delete(key);
+    }
+    updateQuery();
+  };
 
-  const onSubmit = (data: FilterFormValues) => {
-    console.log("Filter applied:", data);
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    if (!value) {
+      params.delete(name);
+    } else {
+      params.set(name, value);
+    }
+    updateQuery();
   };
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="w-full max-w-sm py-2 space-y-4"
-    >
-      {/* Filters Heading */}
+    <div className="w-full max-w-sm py-2 space-y-4">
       <h2 className="text-lg font-medium">Filters</h2>
-
-      {/* Availability */}
       <div>
-        <div className="flex justify-between items-center mb-2">
-          <h3 className="text-sm font-medium mb-2">Availability</h3>
-          <span className="text-muted-foreground text-sm cursor-pointer">–</span>
-        </div>
-
+        <h3 className="text-sm font-medium mb-2">Availability</h3>
         <div className="space-y-3">
-          <label className="flex items-center space-x-2 text-sm">
-            <Checkbox {...register("inStock")} />
-            <span>In stock (243)</span>
-          </label>
-
-          <label className="flex items-center space-x-2 text-sm">
-            <Checkbox {...register("outOfStock")} />
-            <span>Out of stock (27)</span>
-          </label>
+          {[
+            { key: "inStock", label: "In stock (243)" },
+            { key: "outOfStock", label: "Out of stock (27)" },
+          ].map(({ key, label }) => (
+            <label key={key} className="flex items-center space-x-2 text-sm">
+              <Checkbox
+                onCheckedChange={(checked) =>
+                  handleCheckbox(key, Boolean(checked))
+                }
+              />
+              <span>{label}</span>
+            </label>
+          ))}
         </div>
       </div>
-
       <Separator />
-
-      {/* Price */}
       <div>
-        <div className="flex justify-between items-center mb-2">
-          <h3 className="text-sm font-medium mb-2">Price</h3>
-          <span className="text-muted-foreground text-sm cursor-pointer">–</span>
-        </div>
+        <h3 className="text-sm font-medium mb-2">Price</h3>
 
         <div className="space-y-3">
-          <div className="flex gap-2 items-center">
-          <span className=" text-sm">
-              ₨
-            </span>
-          <div className="w-full">
-            
-            <Input
-              type="number"
-              placeholder="From"
-              {...register("priceFrom")}
-              className=""
-            />
-          </div>
-          </div>
- <div className="flex gap-2 items-center">
-          <span className=" text-sm">
-              ₨
-            </span>
-          <div className="w-full">
-            <Input
-              type="number"
-              placeholder="To"
-              {...register("priceTo")}
-              className=""
-            />
+          {[
+            { name: "priceFrom", placeholder: "From" },
+            { name: "priceTo", placeholder: "To" },
+          ].map(({ name, placeholder }) => (
+            <div key={name} className="flex gap-2 items-center">
+              <span className="text-sm">₨</span>
+              <Input
+                type="number"
+                name={name}
+                placeholder={placeholder}
+                onChange={handleChange}
+              />
             </div>
-          </div>
+          ))}
         </div>
       </div>
-
-      {/* <Separator /> */}
-
-      {/* <div className="flex justify-between">
-        <Button type="button" variant="outline" onClick={() => reset()}>
-          Reset
-        </Button>
-        <Button type="submit" size="lg" >Apply</Button>
-      </div> */}
-    </form>
+    </div>
   );
 }
-
-

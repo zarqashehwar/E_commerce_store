@@ -1,31 +1,32 @@
-import { Product, ProductDetailProps } from "@/types";
+import { ProductDetailProps } from "@/types";
 import ProductVariantForm from "./Form";
 import { FC } from "react";
 
 
 
-const ProductDetail: FC<ProductDetailProps> = ({ product }) => {
+const ProductDetail: FC<ProductDetailProps> = (product) => {
+  const {title, price,description,_id} = product.product;
   return (
     <div className="font-sans">
       <div className="max-w-3xl ">
 
         {/* Product Header */}
-        <h1 className="text-2xl sm:text-3xl font-medium tracking-tight mb-1">
-          {product.title}
+        <h1 className="text-2xl font-medium tracking-tight mb-1">
+          {title}
         </h1>
         <p className="text-lg font-normal mb-4 text-primary">
-          $ {product.price.toFixed(2)}
+          $ {price?.toFixed(2)}
         </p>
         
-        <ProductVariantForm userId="1" productId="12" productName="alpha" price={234} />
+        <ProductVariantForm userId="1" productId={_id} productName={title} price={price}/>
 
         {/* Product Description */}
-        <div className="space-y-3 text-primary">
+        <div className="space-y-3 text-primary text-base">
           <h2 className="text-xl sm:text-2xl font-medium text-primary tracking-tight">
-            Nephrolepis exaltata
+           {title}
           </h2>
-          <p>
-            Nephrolepis exaltata Green Lady, known as Boston Fern or Sword Fern.
+          <p >
+            {description}
           </p>
           <p>
             Wonderful indoor plant and easy to care. Nephrolepis exaltata is one of the excellent indoor plant for absorbing toxins and producing oxygen. Perfect for the office environment where it helps to absorb radioactivity and static energy created by digital equipment and computers.

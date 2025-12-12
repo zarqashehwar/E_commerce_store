@@ -6,16 +6,17 @@ import { SortBySelect } from "./SortBySelect";
 import { GridViewIcon, ListViewIcon } from "@/public/svgs";
 import { FilterDialogDemo } from "./FilterDialog";
 import { SortDialogDemo } from "./SortDialog";
+import {Product, ProductSidebarProps } from '@/types';
+import { PaginationDemo } from '@/components/Reuse/pagination';
 
-export default function ProductSidebar() {
+export default function ProductSidebar({product,currentPage,totalPages}:ProductSidebarProps) {
+ 
   const [isGridView, setIsGridView] = useState(true); 
-  const mockProducts = [1, 2, 3, 4, 5, 6, 7, 8];
-
   const productDisplayClasses = isGridView
-    ? "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4"
-    : "flex flex-col gap-4"; // Simple column layout for list view
+    ? "grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4"
+    : "flex flex-col gap-4"; 
 
-  return (
+  return (  
     <main>
       <div className="flex text-base font-semibold mb-4 space-x-2 lg:mb-8">
         <FilterDialogDemo/>
@@ -53,11 +54,14 @@ export default function ProductSidebar() {
       
       {/* Product Display Area (Dynamically rendered) */}
       <div className={productDisplayClasses}>
-        {mockProducts.map((item) => (
+        {Array.isArray(product) && product.map((item:Product) => (
           isGridView 
-            ? <CardDemo key={item} /> // Grid Item
-            : <ListViewCard key={item} /> // List Item
+            ? <CardDemo key={item._id}  item ={item}/> // Grid Item
+            : <ListViewCard key={item._id} item ={item} /> // List Item
         ))}
+      </div>
+      <div className='grid place-content-center my-4'>
+        <PaginationDemo currentPage={currentPage} totalPages={totalPages}/>
       </div>
     </main>
   );

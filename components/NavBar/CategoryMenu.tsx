@@ -18,7 +18,7 @@ export default function CategoryMenu({ category }: { category: Category }) {
     return (
       <Link
         href={`/collection/${category.slug}`}
-        className="text-lg font-normal cursor-pointer  transition text-nowrap leading-12"
+        className="text-base font-normal cursor-pointer  transition text-nowrap leading-12"
       >
         {category.title}
       </Link>
@@ -28,7 +28,7 @@ export default function CategoryMenu({ category }: { category: Category }) {
   // Otherwise, show dropdown menu
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="text-lg flex items-center gap-1 text-md font-normal text-secondary-foreground focus:outline-none transition cursor-pointer text-nowrap leading-12">
+      <DropdownMenuTrigger className="flex items-center gap-1 text-base font-normal text-secondary-foreground focus:outline-none transition cursor-pointer text-nowrap leading-12">
         {category.title}
         <ChevronDownIcon />
       </DropdownMenuTrigger>

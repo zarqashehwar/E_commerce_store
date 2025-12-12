@@ -133,14 +133,22 @@ function InputGroupInput({
   ...props
 }: React.ComponentProps<"input">) {
   return (
-    <Input
-      data-slot="input-group-control"
-      className={cn(
-        "flex-1 rounded-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent",
-        className
-      )}
-      {...props}
-    />
+      <div className="relative">
+        <input
+         {...props}
+          type="text"
+          // 2. 💡 FIX: Use the unique ID here
+          readOnly 
+          className="block rounded-sm px-2.5 pb-2 pt-4 w-full text-sm text-heading bg-neutral-secondary-medium border border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+          placeholder=" "
+        />
+        <label
+          // 2. 💡 FIX: Use the unique ID here
+          className="absolute text-sm text-gray-500 duration-300 transform -translate-y-3 scale-75 top-3 z-10 origin-[0] start-2.5 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-3 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto"
+        >
+          Select an option
+        </label>
+      </div>
   )
 }
 

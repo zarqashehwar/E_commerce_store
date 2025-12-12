@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { Category } from "@/types";
 import { SheetDemo } from "../NavBar/MenuBar";
 import CategoryMenu from "../NavBar/CategoryMenu";
+import Link from "next/link";
 
 
 const ContactInfo = () => (
@@ -39,9 +40,11 @@ const Categories = categoriesJson?.data;
           <PersonIcon/>
           <h3 className="text-lg font-normal text-secondary-foreground ">Login</h3>
         </div>
+        <Link href="/cart">
         <div className="shrink-0">
           <ShoppingCartIcon/>
         </div>
+        </Link>
 
       </ul>
        <div className="flex justify-center items-center gap-2 lg:hidden  border-t border-primary/20  mt-4 py-2">
@@ -51,7 +54,7 @@ const Categories = categoriesJson?.data;
       </div>
       {/* 4. Category Menu */}
       <div>
-        <ul className="hidden lg:flex space-x-6 mt-6 flex-wrap">
+        <ul className="hidden lg:flex space-x-4 mt-4 flex-wrap">
           {Categories.map((cat:Category) => (
             <li key={cat.id}>
               <CategoryMenu category={cat} />

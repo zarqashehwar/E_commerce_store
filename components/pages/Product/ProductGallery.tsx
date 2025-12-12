@@ -11,6 +11,8 @@ import "swiper/css/navigation";
 
 
 const ProductGallery: React.FC<ProductGalleryProps> = ({ images }) => {
+  console.log(images,);
+  
   const [mainImageUrl, setMainImageUrl] = useState(images[0]?.url || "");
   const [mainImageAlt, setMainImageAlt] = useState(images[0]?.alt || "Product Image");
 
@@ -43,8 +45,8 @@ const ProductGallery: React.FC<ProductGalleryProps> = ({ images }) => {
   }}
   className="thumbs-swiper max-h-[500px] overflow-hidden"
 >
-  {images.map((image) => (
-    <SwiperSlide key={image.id}>
+  {images.map((image,i) => (
+    <SwiperSlide key={i}>
       <div
         onClick={() => handleThumbnailClick(image)}
         className={`relative w-16 h-16 cursor-pointer border-2 rounded-sm transition-all duration-200 ${
